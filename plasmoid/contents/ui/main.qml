@@ -16,7 +16,7 @@ import org.kde.plasma.plasma5support as Plasma5Support
 
 PlasmoidItem {
     id: root
-    property int remainingSeconds: 60 * 45
+    property int remainingSeconds: plasmoid.configuration.interval
     property bool iconState: false
 
     Plasma5Support.DataSource {
@@ -67,6 +67,7 @@ PlasmoidItem {
         anchors.margins: Kirigami.Units.smallSpacing
         spacing: Kirigami.Units.smallSpacing
 
+        // Row 1
         RowLayout{
             Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
             Kirigami.Icon {
@@ -171,6 +172,7 @@ PlasmoidItem {
             }
         }
 
+        // Row 2
         RowLayout{
             Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
             Kirigami.Icon {
@@ -194,7 +196,10 @@ PlasmoidItem {
                 editable: true
                 value: plasmoid.configuration.interval
                 stepSize: 15
-                onValueChanged: root.remainingSeconds = 60 * value
+                onValueChanged: {
+                    root.remainingSeconds = 60 * value
+                    plasmoid.configuration.interval = value
+                }
 
                 contentItem: TextInput {
                     text: spinBox.textFromValue(spinBox.value, spinBox.locale)
@@ -225,6 +230,7 @@ PlasmoidItem {
             }
         }
 
+        // Row 3
         RowLayout{
             Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
             Kirigami.Icon {
@@ -249,6 +255,7 @@ PlasmoidItem {
             }
         }
 
+        // Row 4
         RowLayout{
             Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
             Kirigami.Icon {
